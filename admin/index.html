@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="admin-body">
+  <aside class="admin-sidebar">
+    <div class="sidebar-header">
+      <h2><span class="logo-icon">⚡</span> <span class="logo-text">Admin</span></h2>
+    </div>
+<ul class="sidebar-nav">
+      <li><a href="index.html" class="active"><span class="icon">📊</span> Dashboard</a></li>
+      <li><a href="projects.html"><span class="icon">🚀</span> Projects</a></li>
+      <li><a href="skills.html"><span class="icon">⚡</span> Skills</a></li>
+      <li><a href="testimonials.html"><span class="icon">💬</span> Testimonials</a></li>
+      <li><a href="blog.html"><span class="icon">📝</span> Blog</a></li>
+      <li><a href="messages.html"><span class="icon">✉️</span> Messages</a></li>
+      <li><a href="media.html"><span class="icon">🖼️</span> Media</a></li>
+      <li><a href="settings.html"><span class="icon">⚙️</span> Settings</a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">A</div>
+        <div class="user-details">
+          <h4>Admin User</h4>
+          <span>admin@portfolio.com</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <div class="sidebar-overlay"></div>
+    <header class="admin-header">
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <button class="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+        <h1>Dashboard</h1>
+      </div>
+      <div class="header-actions">
+        <button class="theme-toggle header-btn" aria-label="Toggle theme">☀️</button>
+        <button class="header-btn" onclick="Auth.logout()" title="Logout" aria-label="Logout">🚪</button>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div id="alertContainer"></div>
+
+<!-- Stats Grid -->
+      <div class="stats-grid" style="margin-bottom: 2rem;">
+        <div class="glass-card stat-card">
+          <div class="stat-icon blue">🚀</div>
+          <div class="stat-info">
+            <h3 data-stat="totalProjects" id="statTotalProjects">0</h3>
+            <span>Total Projects</span>
+          </div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-icon pink">⭐</div>
+          <div class="stat-info">
+            <h3 data-stat="featuredProjects" id="statFeatured">0</h3>
+            <span>Featured</span>
+          </div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-icon cyan">👁️</div>
+          <div class="stat-info">
+            <h3 data-stat="totalPageViews" id="statTotalPageViews">0</h3>
+            <span>Page Views</span>
+          </div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-icon orange">👥</div>
+          <div class="stat-info">
+            <h3 data-stat="totalVisitors" id="statTotalVisitors">0</h3>
+            <span>Unique Visitors</span>
+          </div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-icon purple">🔔</div>
+          <div class="stat-info">
+            <h3 data-stat="unreadMessages" id="statUnread">0</h3>
+            <span>Unread</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="dashboard-grid-2" style="margin-bottom: 2rem;">
+        <div class="glass-card chart-card">
+          <div class="chart-header-bar">
+            <h3>Project Tags Distribution</h3>
+            <p class="chart-subtitle">Technologies used across projects</p>
+          </div>
+          <div class="chart-container">
+            <canvas id="tagsChart"></canvas>
+          </div>
+        </div>
+        <div class="glass-card chart-card">
+          <div class="chart-header-bar">
+            <h3>Messages Overview</h3>
+            <p class="chart-subtitle">Read vs Unread messages</p>
+          </div>
+          <div class="chart-container pie-chart-container">
+            <canvas id="messagesChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Projects Table -->
+      <div class="glass-card" style="margin-bottom: 2rem;">
+        <div class="chart-header-bar">
+          <div>
+            <h3>Recent Projects</h3>
+            <p class="chart-subtitle">Latest portfolio projects</p>
+          </div>
+          <a href="projects.html" class="btn-glass btn-sm">View All →</a>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table" id="recentProjectsTable">
+            <thead>
+              <tr>
+                <th>Project</th>
+                <th>Tags</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="recentProjectsBody">
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Recent Messages -->
+      <div class="glass-card">
+        <div class="chart-header-bar">
+          <div>
+            <h3>Recent Messages</h3>
+            <p class="chart-subtitle">Latest contact submissions</p>
+          </div>
+          <a href="messages.html" class="btn-glass btn-sm">View All →</a>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table" id="recentMessagesTable">
+            <thead>
+              <tr>
+                <th>From</th>
+                <th>Subject</th>
+                <th>Message</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recentMessagesBody">
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      loadDashboardData();
+    });
+
+function loadDashboardData() {
+      const projects = Storage.getProjects();
+      const messages = Storage.getMessages();
+      const visitors = Storage.getVisitorCount();
+      const pageViews = Storage.getPageViews();
+
+      // Stats
+      animateNumber(document.getElementById('statTotalProjects'), 0, projects.length, 1000);
+      animateNumber(document.getElementById('statFeatured'), 0, projects.filter(p => p.featured).length, 1000);
+      animateNumber(document.getElementById('statTotalPageViews'), 0, pageViews, 1000);
+      animateNumber(document.getElementById('statTotalVisitors'), 0, visitors, 1000);
+      animateNumber(document.getElementById('statUnread'), 0, messages.filter(m => !m.read).length, 1000);
+
+      // Charts
+      renderTagsChart(projects);
+      renderMessagesChart(messages);
+
+      // Tables
+      renderRecentProjects(projects);
+      renderRecentMessages(messages);
+    }
+
+    function animateNumber(el, start, end, duration) {
+      if (!el) return;
+      const range = end - start;
+      const startTime = performance.now();
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(start + range * eased);
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+
+    function renderTagsChart(projects) {
+      const tagCounts = {};
+      projects.forEach(p => {
+        (p.tags || []).forEach(t => {
+          tagCounts[t] = (tagCounts[t] || 0) + 1;
+        });
+      });
+      const labels = Object.keys(tagCounts);
+      const data = Object.values(tagCounts);
+      const colors = ['rgba(99,102,241,0.85)', 'rgba(236,72,153,0.85)', 'rgba(6,182,212,0.85)', 'rgba(34,197,94,0.85)', 'rgba(245,158,11,0.85)', 'rgba(139,92,246,0.85)', 'rgba(239,68,68,0.85)'];
+
+      new Chart(document.getElementById('tagsChart'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Projects',
+            data,
+            backgroundColor: colors,
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, ticks: { stepSize: 1 } }
+          }
+        }
+      });
+    }
+
+    function renderMessagesChart(messages) {
+      const read = messages.filter(m => m.read).length;
+      const unread = messages.filter(m => !m.read).length;
+
+      new Chart(document.getElementById('messagesChart'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Read', 'Unread'],
+          datasets: [{
+            data: [read, unread],
+            backgroundColor: ['rgba(34,197,94,0.85)', 'rgba(245,158,11,0.85)'],
+            borderWidth: 2,
+            borderColor: '#fff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '55%',
+          plugins: {
+            legend: { position: 'right', labels: { usePointStyle: true, padding: 16 } }
+          }
+        }
+      });
+    }
+
+    function renderRecentProjects(projects) {
+      const tbody = document.getElementById('recentProjectsBody');
+      if (!tbody) return;
+      const recent = [...projects].reverse().slice(0, 5);
+
+      if (recent.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:2rem;color:var(--text-muted);">No projects yet</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = recent.map(p => `
+        <tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:0.75rem;">
+              <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;font-size:1rem;">
+                ${getProjectIcon(p.image)}
+              </div>
+              <strong>${escapeHtml(p.title)}</strong>
+            </div>
+          </td>
+          <td>${(p.tags || []).map(t => `<span class="badge badge-info">${escapeHtml(t)}</span>`).join(' ')}</td>
+          <td>${p.featured ? '<span class="badge badge-success">Featured</span>' : '<span class="badge badge-secondary">Normal</span>'}</td>
+          <td>${new Date(p.createdAt).toLocaleDateString()}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderRecentMessages(messages) {
+      const tbody = document.getElementById('recentMessagesBody');
+      if (!tbody) return;
+      const recent = [...messages].slice(0, 5);
+
+      if (recent.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-muted);">No messages yet</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = recent.map(m => `
+        <tr class="${!m.read ? 'unread' : ''}">
+          <td><strong>${escapeHtml(m.name)}</strong><br><small style="color:var(--text-muted);">${escapeHtml(m.email)}</small></td>
+          <td>${escapeHtml(m.subject || 'No Subject')}</td>
+          <td>${escapeHtml(m.message.substring(0, 40))}...</td>
+          <td>${new Date(m.createdAt).toLocaleDateString()}</td>
+          <td>${!m.read ? '<span class="badge badge-warning">Unread</span>' : '<span class="badge badge-success">Read</span>'}</td>
+        </tr>
+      `).join('');
+    }
+
+    function getProjectIcon(type) {
+      const icons = { dashboard: '📊', task: '✅', analytics: '📈', chat: '💬', portfolio: '🎨', weather: '🌤' };
+      return icons[type] || '🚀';
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>
+

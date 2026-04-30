@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Full Stack Developer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <nav class="container">
+      <a href="index.html" class="logo">Portfolio.</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><button class="theme-toggle" aria-label="Toggle theme">☀️</button></li>
+      </ul>
+      <button class="mobile-toggle" aria-label="Menu">☰</button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div>
+          <div class="hero-badge">
+            <span>👋</span> Welcome to my portfolio
+          </div>
+          <h1>Hi, I'm a <span>Full Stack Developer</span></h1>
+          <p>I build modern, responsive web applications with clean code and beautiful user interfaces. Passionate about creating impactful digital experiences.</p>
+          <div class="hero-btns">
+            <a href="projects.html" class="btn btn-primary">View My Work →</a>
+            <a href="contact.html" class="btn btn-outline">Get In Touch</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <div class="blob"></div>
+          <div class="profile-card">
+            <div class="profile-avatar">👨‍💻</div>
+            <h3>Ashok</h3>
+            <p>Full Stack Engineer</p>
+            <div class="profile-stats">
+              <div>
+                <strong>1+</strong>
+                <span>Projects</span>
+              </div>
+              <div>
+                <strong>0.5</strong>
+                <span>Years Exp.</span>
+              </div>
+              <div>
+                <strong>0</strong>
+                <span>Clients</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Testimonials -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <h2>What Clients Say</h2>
+        <p>Feedback from people I've worked with</p>
+      </div>
+      <div class="testimonials-grid" id="testimonialsContainer">
+        <!-- Testimonials loaded dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <h2>My Expertise</h2>
+        <p>Technologies and skills I've mastered over the years</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="icon">⚛️</div>
+          <h3>Frontend Development</h3>
+          <p>React, TypeScript, CSS, and modern JavaScript frameworks.</p>
+        </div>
+        <div class="skill-card">
+          <div class="icon">🖥️</div>
+          <h3>Backend Development</h3>
+          <p>Node.js, Python, Go, REST APIs, GraphQL.</p>
+        </div>
+        
+        <div class="skill-card">
+          <div class="icon">☁️</div>
+          <h3>ChatGpt</h3>
+          <p>Learn Ai And make code as well.</p>
+        </div>
+        <div class="skill-card">
+          <div class="icon">📱</div>
+          <h3>Mobile Development</h3>
+          <p>React Native, Flutter, iOS and Android development with native performance.</p>
+        </div>
+        <div class="skill-card">
+          <div class="icon">🗄️</div>
+          <h3>Database Design</h3>
+          <p>PostgreSQL, MongoDB, Redis, database optimization, and data modeling.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects -->
+  <section style="background: var(--bg-light);">
+    <div class="container">
+      <div class="section-header">
+        <h2>Featured Projects</h2>
+        <p>Some of my recent work that I'm proud of</p>
+      </div>
+      <div class="projects-grid" id="projectsContainer">
+        <!-- Projects loaded dynamically -->
+      </div>
+      <div style="text-align: center; margin-top: 2rem;">
+        <a href="projects.html" class="btn btn-outline">View All Projects →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-glow"></div>
+    <div class="container">
+      <div class="cta-content">
+        <h2>Let's Work Together</h2>
+        <p>Have a project in mind? I'm always open to discussing new opportunities and interesting ideas.</p>
+        <a href="contact.html" class="btn btn-primary btn-glow">Start a Conversation →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3>Portfolio.</h3>
+          <p>Building digital experiences that matter. Focused on clean code, beautiful design, and user-centered solutions.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#">GitHub</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">Twitter</a></li>
+            <li><a href="#">Dribbble</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Portfolio. All rights reserved.</p>
+        <a href="admin/login.html" class="admin-link">🔒 Admin</a>
+      </div>
+    </div>
+  </footer>
+
+<script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Track visitor on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      Storage.trackVisit();
+      loadTestimonials();
+    });
+
+    function loadTestimonials() {
+      const container = document.getElementById('testimonialsContainer');
+      if (!container) return;
+      
+      const testimonials = Storage.getApprovedTestimonials();
+      
+      if (testimonials.length === 0) {
+        container.innerHTML = '<p style="text-align:center;color:var(--text-muted);">No testimonials yet.</p>';
+        return;
+      }
+      
+container.innerHTML = testimonials.map(t => `
+        <div class="testimonial-card" style="padding:1.5rem;">
+          <div style="display:flex;gap:0.25rem;margin-bottom:1rem;color:#f59e0b;">
+            ${'⭐'.repeat(t.rating || 5)}
+          </div>
+          <p style="font-style:italic;margin-bottom:1rem;">"${escapeHtml(t.quote)}"</p>
+          <div>
+            <strong>${escapeHtml(t.name)}</strong>
+            ${t.company ? `<br><small style="color:var(--text-muted);">${escapeHtml(t.company)}</small>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>
+

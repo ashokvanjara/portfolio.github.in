@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume - Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a href="index.html" class="logo">Portfolio.</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="resume.html" class="active">Resume</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><button class="theme-toggle" aria-label="Toggle theme">☀️</button></li>
+      </ul>
+      <button class="mobile-toggle" aria-label="Menu">☰</button>
+    </nav>
+  </header>
+
+  <section style="padding-top: 120px;">
+    <div class="container">
+      <div class="resume-actions">
+        <a href="contact.html" class="btn btn-primary">Hire Me →</a>
+        <button onclick="printResume()" class="btn btn-outline">🖨️ Print Resume</button>
+      </div>
+      
+      <div class="resume-container">
+        <div class="resume-header">
+          <h1>Ashok Developer</h1>
+          <p>Full Stack Developer & UI Designer</p>
+          <p style="margin-top: 0.5rem; font-size: 0.875rem;">
+            📧 ashokvanjara@gmail.com | 📱 +91 9978193564 | 📍 Ahemdabad, India
+          </p>
+        </div>
+
+        <div class="resume-section">
+          <h3>Professional Summary</h3>
+          <p>Results-driven Full Stack Developer with 0.5+ years of experience designing, developing, and deploying scalable web applications. Proficient in modern JavaScript frameworks, cloud infrastructure, and database design. Passionate about creating intuitive user experiences and writing clean, maintainable code.</p>
+        </div>
+
+        <div class="resume-section">
+          <h3>Technical Skills</h3>
+          <div class="skills-list">
+            <span>JavaScript/TypeScript</span>
+            <span>React.js</span>
+            <span>Vue.js</span>
+            <span>Node.js</span>
+            <span>Python</span>
+            <span>Go</span>
+            <span>PostgreSQL</span>
+            <span>MongoDB</span>
+            <span>Redis</span>
+            <span>AWS</span>
+            <span>Docker</span>
+            <span>Kubernetes</span>
+            <span>GraphQL</span>
+            <span>REST APIs</span>
+            <span>Tailwind CSS</span>
+            <span>Figma</span>
+          </div>
+
+        <div class="resume-section">
+          <h3>Work Experience</h3>
+          <div class="resume-item">
+            <h4>Senior Full Stack Developer</h4>
+            <div class="meta">TechCorp Inc. | San Francisco, CA | 2022 - Present</div>
+            <p>Lead developer for enterprise SaaS platform. Architect microservices, mentor team of 5 developers, and drive technical decisions.</p>
+          </div>
+          <div class="resume-item">
+            <h4>Full Stack Developer</h4>
+            <div class="meta">Digital Agency | Remote | 2020 - 2022</div>
+            <p>Delivered 20+ projects for clients. Implemented CI/CD pipelines, reduced deployment time by 60%, and improved code quality.</p>
+          </div>
+          <div class="resume-item">
+            <h4>Frontend Developer</h4>
+            <div class="meta">StartupXYZ | San Francisco, CA | 2019 - 2020</div>
+            <p>Built responsive web apps with React. Collaborated with designers to implement pixel-perfect UIs.</p>
+          </div>
+
+        <div class="resume-section">
+          <h3>Education</h3>
+          <div class="resume-item">
+            <h4>Bachelor of Science in Computer Science</h4>
+            <div class="meta">University of Technology | 2015 - 2019 | GPA: 3.8/4.0</div>
+        </div>
+
+        <div class="resume-section">
+          <h3>Certifications</h3>
+          <div class="resume-item">
+            <h4>AWS Certified Solutions Architect - Professional</h4>
+            <div class="meta">Amazon Web Services | 2023</div>
+          <div class="resume-item">
+            <h4>Google Cloud Professional Cloud Architect</h4>
+            <div class="meta">Google Cloud | 2022</div>
+        </div>
+
+        <div class="resume-section" style="margin-bottom: 0;">
+          <h3>Projects</h3>
+          <div class="resume-item">
+            <h4>E-Commerce Dashboard</h4>
+            <p>Full-featured admin dashboard with real-time analytics built with React, Node.js, and MongoDB.</p>
+          </div>
+          <div class="resume-item">
+            <h4>AI Chat Assistant</h4>
+            <p>Intelligent chatbot with NLP for customer support built with Next.js and OpenAI API.</p>
+          </div>
+      </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3>Portfolio.</h3>
+          <p>Building digital experiences that matter.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#">GitHub</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">Twitter</a></li>
+          </ul>
+        </div>
+      <div class="footer-bottom">
+        <p>© 2024 Portfolio. All rights reserved.</p>
+        <a href="admin/login.html" class="admin-link">🔒 Admin</a>
+      </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

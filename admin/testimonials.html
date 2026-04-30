@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimonials - Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+  <aside class="admin-sidebar">
+    <div class="sidebar-header">
+      <h2><span class="logo-icon">⚡</span> <span class="logo-text">Admin</span></h2>
+    </div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html"><span class="icon">📊</span> Dashboard</a></li>
+      <li><a href="projects.html"><span class="icon">🚀</span> Projects</a></li>
+      <li><a href="skills.html"><span class="icon">⚡</span> Skills</a></li>
+      <li><a href="testimonials.html" class="active"><span class="icon">💬</span> Testimonials</a></li>
+      <li><a href="blog.html"><span class="icon">📝</span> Blog</a></li>
+      <li><a href="messages.html"><span class="icon">✉️</span> Messages</a></li>
+      <li><a href="media.html"><span class="icon">🖼️</span> Media</a></li>
+      <li><a href="settings.html"><span class="icon">⚙️</span> Settings</a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">A</div>
+        <div class="user-details">
+          <h4>Admin User</h4>
+          <span>admin@portfolio.com</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <div class="sidebar-overlay"></div>
+    <header class="admin-header">
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <button class="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+        <h1>Testimonials</h1>
+      </div>
+      <div class="header-actions">
+        <button class="theme-toggle header-btn" aria-label="Toggle theme">☀️</button>
+        <button class="header-btn" onclick="Auth.logout()" title="Logout" aria-label="Logout">🚪</button>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div id="alertContainer"></div>
+
+      <div class="glass-card">
+        <div class="chart-header">
+          <h3>All Testimonials</h3>
+          <button class="btn-glass btn-sm" onclick="openTestimonialModal()">+ Add Testimonial</button>
+        </div>
+        <div class="search-box">
+          <input type="text" placeholder="Search testimonials..." id="testimonialSearch">
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+<thead>
+              <tr>
+                <th>Client</th>
+                <th>Company</th>
+                <th>Quote</th>
+                <th>Rating</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="testimonialsTableBody">
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Testimonial Modal -->
+  <div class="modal-overlay" id="testimonialModal">
+    <div class="modal-glass">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add Testimonial</h3>
+        <button class="modal-close" data-close>×</button>
+      </div>
+      <form id="testimonialForm">
+        <div class="modal-body">
+          <input type="hidden" id="testimonialId">
+          <div class="form-group">
+            <label>Client Name *</label>
+            <input type="text" id="clientName" required>
+          </div>
+          <div class="form-group">
+            <label>Company / Position</label>
+            <input type="text" id="clientCompany" placeholder="CEO at TechCorp">
+          </div>
+          <div class="form-group">
+            <label>Quote *</label>
+            <textarea id="clientQuote" rows="4" required placeholder="What did the client say about your work?"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Rating (1-5)</label>
+            <input type="number" id="clientRating" min="1" max="5" value="5">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-glass btn-sm" data-close>Cancel</button>
+          <button type="submit" class="btn-glass btn-sm" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; border-color: transparent;">Save Testimonial</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      loadTestimonials();
+    });
+
+function loadTestimonials() {
+      const tbody = document.getElementById('testimonialsTableBody');
+      const testimonials = Storage.getTestimonials();
+
+      tbody.innerHTML = testimonials.length === 0
+        ? `<tr><td colspan="6" style="text-align:center;padding:3rem;color:var(--text-muted);">No testimonials yet. Click "Add Testimonial" to create one.</td></tr>`
+        : testimonials.map(t => `
+          <tr>
+            <td><strong>${escapeHtml(t.name)}</strong></td>
+            <td>${escapeHtml(t.company || '-')}</td>
+            <td>${escapeHtml(t.quote.substring(0, 60))}...</td>
+            <td>${'⭐'.repeat(t.rating || 5)}</td>
+            <td>${t.approved ? '<span class="badge badge-success">Approved</span>' : t.pending ? '<span class="badge badge-warning">Pending</span>' : '<span class="badge badge-secondary">Rejected</span>'}</td>
+            <td>
+              <div class="action-btns">
+                ${!t.approved ? `<button class="btn btn-sm" onclick="approveTestimonial('${t.id}')" title="Approve" style="background:rgba(34,197,94,0.1);color:var(--success);border-color:rgba(34,197,94,0.2);">✓</button>` : ''}
+                ${t.approved ? `<button class="btn btn-sm" onclick="rejectTestimonial('${t.id}')" title="Reject" style="background:rgba(245,158,11,0.1);color:var(--warning);border-color:rgba(245,158,11,0.2);">✕</button>` : ''}
+                <button class="btn btn-sm btn-edit" onclick="editTestimonial('${t.id}')" title="Edit">✏️</button>
+                <button class="btn btn-sm btn-delete" onclick="deleteTestimonial('${t.id}')" title="Delete">🗑️</button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+    }
+
+    function approveTestimonial(id) {
+      Storage.approveTestimonial(id);
+      loadTestimonials();
+      showAlert('Testimonial approved and will show on the portfolio.', 'success');
+    }
+
+    function rejectTestimonial(id) {
+      Storage.rejectTestimonial(id);
+      loadTestimonials();
+      showAlert('Testimonial rejected.', 'success');
+    }
+
+    function openTestimonialModal() {
+      document.getElementById('testimonialForm').reset();
+      document.getElementById('testimonialId').value = '';
+      document.getElementById('modalTitle').textContent = 'Add Testimonial';
+      openModal('testimonialModal');
+    }
+
+    function editTestimonial(id) {
+      const testimonial = Storage.getTestimonials().find(t => t.id === id);
+      if (!testimonial) return;
+
+      document.getElementById('testimonialId').value = testimonial.id;
+      document.getElementById('clientName').value = testimonial.name;
+      document.getElementById('clientCompany').value = testimonial.company || '';
+      document.getElementById('clientQuote').value = testimonial.quote;
+      document.getElementById('clientRating').value = testimonial.rating || 5;
+      document.getElementById('modalTitle').textContent = 'Edit Testimonial';
+      openModal('testimonialModal');
+    }
+
+    function deleteTestimonial(id) {
+      if (!confirm('Delete this testimonial?')) return;
+      Storage.deleteTestimonial(id);
+      loadTestimonials();
+      showAlert('Testimonial deleted.', 'success');
+    }
+
+    document.getElementById('testimonialForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const id = document.getElementById('testimonialId').value;
+      const data = {
+        name: document.getElementById('clientName').value.trim(),
+        company: document.getElementById('clientCompany').value.trim(),
+        quote: document.getElementById('clientQuote').value.trim(),
+        rating: parseInt(document.getElementById('clientRating').value) || 5
+      };
+
+      if (!data.name || !data.quote) {
+        showAlert('Name and quote are required.', 'error');
+        return;
+      }
+
+      if (id) {
+        Storage.updateTestimonial(id, data);
+        showAlert('Testimonial updated.', 'success');
+      } else {
+        Storage.addTestimonial(data);
+        showAlert('Testimonial added.', 'success');
+      }
+
+      closeModal('testimonialModal');
+      loadTestimonials();
+    });
+
+    document.getElementById('testimonialSearch').addEventListener('input', function(e) {
+      const term = e.target.value.toLowerCase();
+      document.querySelectorAll('#testimonialsTableBody tr').forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(term) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>

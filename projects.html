@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects - Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a href="index.html" class="logo">Portfolio.</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><button class="theme-toggle" aria-label="Toggle theme">☀️</button></li>
+      </ul>
+      <button class="mobile-toggle" aria-label="Menu">☰</button>
+    </nav>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-content">
+        <h1>All Projects</h1>
+        <p>A complete collection of my work across different technologies and industries</p>
+      </div>
+      <div class="page-hero-shape"></div>
+    </div>
+  </section>
+
+  <section class="contact-section">
+    <div class="container">
+      <div class="projects-toolbar">
+        <div class="project-filters" id="projectFilters">
+          <!-- Filters loaded dynamically -->
+        </div>
+        <div class="project-search">
+          <input type="text" id="projectSearch" placeholder="Search projects...">
+        </div>
+      </div>
+      <div class="projects-grid" id="projectsContainer">
+        <!-- Projects loaded dynamically -->
+      </div>
+      <div class="projects-empty" id="projectsEmpty">
+        <div class="icon">🔍</div>
+        <h3>No projects found</h3>
+        <p>Try adjusting your search or filter criteria</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3>Portfolio.</h3>
+          <p>Building digital experiences that matter.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#">GitHub</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">Twitter</a></li>
+          </ul>
+        </div>
+      <div class="footer-bottom">
+        <p>© 2024 Portfolio. All rights reserved.</p>
+        <a href="admin/login.html" class="admin-link">🔒 Admin</a>
+      </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

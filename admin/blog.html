@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog - Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+  <aside class="admin-sidebar">
+    <div class="sidebar-header">
+      <h2><span class="logo-icon">⚡</span> <span class="logo-text">Admin</span></h2>
+    </div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html"><span class="icon">📊</span> Dashboard</a></li>
+      <li><a href="projects.html"><span class="icon">🚀</span> Projects</a></li>
+      <li><a href="skills.html"><span class="icon">⚡</span> Skills</a></li>
+      <li><a href="testimonials.html"><span class="icon">💬</span> Testimonials</a></li>
+      <li><a href="blog.html" class="active"><span class="icon">📝</span> Blog</a></li>
+      <li><a href="messages.html"><span class="icon">✉️</span> Messages</a></li>
+      <li><a href="media.html"><span class="icon">🖼️</span> Media</a></li>
+      <li><a href="settings.html"><span class="icon">⚙️</span> Settings</a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">A</div>
+        <div class="user-details">
+          <h4>Admin User</h4>
+          <span>admin@portfolio.com</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <div class="sidebar-overlay"></div>
+    <header class="admin-header">
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <button class="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+        <h1>Blog Posts</h1>
+      </div>
+      <div class="header-actions">
+        <button class="theme-toggle header-btn" aria-label="Toggle theme">☀️</button>
+        <button class="header-btn" onclick="Auth.logout()" title="Logout" aria-label="Logout">🚪</button>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div id="alertContainer"></div>
+
+      <div class="glass-card">
+        <div class="chart-header">
+          <h3>All Blog Posts</h3>
+          <button class="btn-glass btn-sm" onclick="openBlogModal()">+ Add Post</button>
+        </div>
+        <div class="search-box">
+          <input type="text" placeholder="Search posts..." id="blogSearch">
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="blogTableBody">
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Blog Modal -->
+  <div class="modal-overlay" id="blogModal">
+    <div class="modal-glass" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add Blog Post</h3>
+        <button class="modal-close" data-close>×</button>
+      </div>
+      <form id="blogForm">
+        <div class="modal-body">
+          <input type="hidden" id="blogId">
+          <div class="form-group">
+            <label>Title *</label>
+            <input type="text" id="blogTitle" required>
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <input type="text" id="blogCategory" placeholder="e.g., Technology, Development">
+          </div>
+          <div class="form-group">
+            <label>Content *</label>
+            <textarea id="blogContent" rows="8" required placeholder="Write your blog post content..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Featured Image URL</label>
+            <input type="url" id="blogImage" placeholder="https://...">
+          </div>
+          <div class="form-group" style="display: flex; align-items: center; gap: 0.75rem;">
+            <div class="toggle-switch" id="publishedToggle" onclick="this.classList.toggle('active'); document.getElementById('blogPublished').value = this.classList.contains('active');"></div>
+            <input type="hidden" id="blogPublished" value="false">
+            <label style="margin: 0;">Published</label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-glass btn-sm" data-close>Cancel</button>
+          <button type="submit" class="btn-glass btn-sm" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; border-color: transparent;">Save Post</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      loadBlogPosts();
+    });
+
+    function loadBlogPosts() {
+      const tbody = document.getElementById('blogTableBody');
+      const posts = Storage.getBlogPosts();
+
+      tbody.innerHTML = posts.length === 0
+        ? `<tr><td colspan="5" style="text-align:center;padding:3rem;color:var(--text-muted);">No blog posts yet. Click "Add Post" to create one.</td></tr>`
+        : posts.map(p => `
+          <tr>
+            <td><strong>${escapeHtml(p.title)}</strong></td>
+            <td>${escapeHtml(p.category || '-')}</td>
+            <td>${p.published ? '<span class="badge badge-success">Published</span>' : '<span class="badge badge-secondary">Draft</span>'}</td>
+            <td>${new Date(p.createdAt).toLocaleDateString()}</td>
+            <td>
+              <div class="action-btns">
+                <button class="btn btn-sm btn-edit" onclick="editBlogPost('${p.id}')" title="Edit">✏️</button>
+                <button class="btn btn-sm btn-delete" onclick="deleteBlogPost('${p.id}')" title="Delete">🗑️</button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+    }
+
+    function openBlogModal() {
+      document.getElementById('blogForm').reset();
+      document.getElementById('blogId').value = '';
+      document.getElementById('modalTitle').textContent = 'Add Blog Post';
+      document.getElementById('publishedToggle').classList.remove('active');
+      document.getElementById('blogPublished').value = 'false';
+      openModal('blogModal');
+    }
+
+    function editBlogPost(id) {
+      const post = Storage.getBlogPosts().find(p => p.id === id);
+      if (!post) return;
+
+      document.getElementById('blogId').value = post.id;
+      document.getElementById('blogTitle').value = post.title;
+      document.getElementById('blogCategory').value = post.category || '';
+      document.getElementById('blogContent').value = post.content;
+      document.getElementById('blogImage').value = post.image || '';
+      document.getElementById('modalTitle').textContent = 'Edit Blog Post';
+      
+      if (post.published) {
+        document.getElementById('publishedToggle').classList.add('active');
+        document.getElementById('blogPublished').value = 'true';
+      } else {
+        document.getElementById('publishedToggle').classList.remove('active');
+        document.getElementById('blogPublished').value = 'false';
+      }
+      
+      openModal('blogModal');
+    }
+
+    function deleteBlogPost(id) {
+      if (!confirm('Delete this blog post?')) return;
+      Storage.deleteBlogPost(id);
+      loadBlogPosts();
+      showAlert('Blog post deleted.', 'success');
+    }
+
+    document.getElementById('blogForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const id = document.getElementById('blogId').value;
+      const publishedToggle = document.getElementById('publishedToggle');
+      const data = {
+        title: document.getElementById('blogTitle').value.trim(),
+        category: document.getElementById('blogCategory').value.trim(),
+        content: document.getElementById('blogContent').value.trim(),
+        image: document.getElementById('blogImage').value.trim(),
+        published: publishedToggle.classList.contains('active')
+      };
+
+      if (!data.title || !data.content) {
+        showAlert('Title and content are required.', 'error');
+        return;
+      }
+
+      if (id) {
+        Storage.updateBlogPost(id, data);
+        showAlert('Blog post updated.', 'success');
+      } else {
+        Storage.addBlogPost(data);
+        showAlert('Blog post added.', 'success');
+      }
+
+      closeModal('blogModal');
+      loadBlogPosts();
+    });
+
+    document.getElementById('blogSearch').addEventListener('input', function(e) {
+      const term = e.target.value.toLowerCase();
+      document.querySelectorAll('#blogTableBody tr').forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(term) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>

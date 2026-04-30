@@ -1,0 +1,73 @@
+  <!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media - Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+  <aside class="admin-sidebar">
+    <div class="sidebar-header">
+      <h2><span class="logo-icon">⚡</span> <span class="logo-text">Admin</span></h2>
+    </div>
+<ul class="sidebar-nav">
+      <li><a href="index.html"><span class="icon">📊</span> Dashboard</a></li>
+      <li><a href="projects.html"><span class="icon">🚀</span> Projects</a></li>
+      <li><a href="skills.html"><span class="icon">⚡</span> Skills</a></li>
+      <li><a href="testimonials.html"><span class="icon">💬</span> Testimonials</a></li>
+      <li><a href="blog.html"><span class="icon">📝</span> Blog</a></li>
+      <li><a href="messages.html"><span class="icon">✉️</span> Messages</a></li>
+      <li><a href="media.html" class="active"><span class="icon">🖼️</span> Media</a></li>
+      <li><a href="settings.html"><span class="icon">⚙️</span> Settings</a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">A</div>
+        <div class="user-details">
+          <h4>Admin User</h4>
+          <span>admin@portfolio.com</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <div class="sidebar-overlay"></div>
+    <header class="admin-header">
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <button class="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+        <h1>Media Library</h1>
+      </div>
+      <div class="header-actions">
+        <button class="theme-toggle header-btn" aria-label="Toggle theme">☀️</button>
+        <button class="header-btn" onclick="Auth.logout()" title="Logout" aria-label="Logout">🚪</button>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div id="alertContainer"></div>
+
+      <div class="glass-card">
+        <div class="chart-header" style="margin-bottom: 1.5rem;">
+          <h3>Media Files</h3>
+          <span id="mediaCount" style="color: var(--text-muted); font-size: 0.875rem;">0 files</span>
+        </div>
+        <div class="media-grid" id="mediaGrid">
+          <div class="media-item" onclick="document.getElementById('mediaUpload').click()">
+            <div class="icon">+</div>
+            <span>Upload File</span>
+            <input type="file" id="mediaUpload" multiple accept="image/*" style="display: none;" onchange="handleMediaUpload(this)">
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>
+

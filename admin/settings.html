@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+  <aside class="admin-sidebar">
+    <div class="sidebar-header">
+      <h2><span class="logo-icon">⚡</span> <span class="logo-text">Admin</span></h2>
+    </div>
+<ul class="sidebar-nav">
+      <li><a href="index.html"><span class="icon">📊</span> Dashboard</a></li>
+      <li><a href="projects.html"><span class="icon">🚀</span> Projects</a></li>
+      <li><a href="skills.html"><span class="icon">⚡</span> Skills</a></li>
+      <li><a href="testimonials.html"><span class="icon">💬</span> Testimonials</a></li>
+      <li><a href="blog.html"><span class="icon">📝</span> Blog</a></li>
+      <li><a href="messages.html"><span class="icon">✉️</span> Messages</a></li>
+      <li><a href="media.html"><span class="icon">🖼️</span> Media</a></li>
+      <li><a href="settings.html" class="active"><span class="icon">⚙️</span> Settings</a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">A</div>
+        <div class="user-details">
+          <h4>Admin User</h4>
+          <span>admin@portfolio.com</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <div class="sidebar-overlay"></div>
+    <header class="admin-header">
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <button class="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+        <h1>Settings</h1>
+      </div>
+      <div class="header-actions">
+        <button class="theme-toggle header-btn" aria-label="Toggle theme">☀️</button>
+        <button class="header-btn" onclick="Auth.logout()" title="Logout" aria-label="Logout">🚪</button>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div id="alertContainer"></div>
+
+      <div class="settings-grid">
+        <div class="glass-card">
+          <h3 style="margin-bottom: 1.5rem; font-size: 1.125rem;">Site Information</h3>
+          <form id="settingsForm">
+            <div class="form-group">
+              <label>Site Name</label>
+              <input type="text" id="siteName" required>
+            </div>
+            <div class="form-group">
+              <label>Site Title</label>
+              <input type="text" id="siteTitle" required>
+            </div>
+            <div class="form-group">
+              <label>Contact Email</label>
+              <input type="email" id="siteEmail" required>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" id="sitePhone">
+            </div>
+            <div class="form-group">
+              <label>Location</label>
+              <input type="text" id="siteLocation">
+            </div>
+            <div class="form-group" style="display: flex; align-items: center; gap: 0.75rem;">
+              <div class="toggle-switch" id="contactToggle" onclick="this.classList.toggle('active'); document.getElementById('allowContact').value = this.classList.contains('active');"></div>
+              <input type="hidden" id="allowContact" value="true">
+              <label style="margin: 0;">Enable Contact Form</label>
+            </div>
+            <button type="submit" class="btn-glass" style="margin-top: 0.5rem;">Save Changes</button>
+          </form>
+        </div>
+
+        <div>
+          <div class="glass-card" style="margin-bottom: 1.5rem;">
+            <h3 style="margin-bottom: 1.5rem; font-size: 1.125rem;">Social Links</h3>
+            <form id="socialForm" onsubmit="event.preventDefault(); saveSettings(event);">
+              <div class="form-group">
+                <label>GitHub URL</label>
+                <input type="url" id="siteGithub" placeholder="https://github.com/username">
+              </div>
+              <div class="form-group">
+                <label>LinkedIn URL</label>
+                <input type="url" id="siteLinkedin" placeholder="https://linkedin.com/in/username">
+              </div>
+              <div class="form-group">
+                <label>Twitter URL</label>
+                <input type="url" id="siteTwitter" placeholder="https://twitter.com/username">
+              </div>
+              <button type="submit" class="btn-glass">Save Social Links</button>
+            </form>
+          </div>
+
+          <div class="glass-card">
+            <h3 style="margin-bottom: 0.75rem; font-size: 1.125rem; color: var(--danger);">⚠️ Danger Zone</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.875rem;">
+              Reset all data to default values. This action cannot be undone.
+            </p>
+            <button class="btn-glass" onclick="resetData()" style="width: 100%; background: rgba(239,68,68,0.1); color: var(--danger); border-color: rgba(239,68,68,0.2);">Reset All Data</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    function resetData() {
+      if (!confirm('⚠️ WARNING: This will reset ALL data including projects and messages. Continue?')) return;
+      if (!confirm('Are you absolutely sure? This cannot be undone.')) return;
+      Storage.reset();
+      showAlert('All data has been reset to defaults.', 'success');
+      setTimeout(() => location.reload(), 1000);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSettingsAdmin();
+    });
+  </script>
+</body>
+</html>
+

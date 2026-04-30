@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects - Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+  <aside class="admin-sidebar">
+    <div class="sidebar-header">
+      <h2><span class="logo-icon">⚡</span> <span class="logo-text">Admin</span></h2>
+    </div>
+<ul class="sidebar-nav">
+      <li><a href="index.html"><span class="icon">📊</span> Dashboard</a></li>
+      <li><a href="projects.html" class="active"><span class="icon">🚀</span> Projects</a></li>
+      <li><a href="skills.html"><span class="icon">⚡</span> Skills</a></li>
+      <li><a href="testimonials.html"><span class="icon">💬</span> Testimonials</a></li>
+      <li><a href="blog.html"><span class="icon">📝</span> Blog</a></li>
+      <li><a href="messages.html"><span class="icon">✉️</span> Messages</a></li>
+      <li><a href="media.html"><span class="icon">🖼️</span> Media</a></li>
+      <li><a href="settings.html"><span class="icon">⚙️</span> Settings</a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">A</div>
+        <div class="user-details">
+          <h4>Admin User</h4>
+          <span>admin@portfolio.com</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <div class="sidebar-overlay"></div>
+    <header class="admin-header">
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <button class="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+        <h1>Projects</h1>
+      </div>
+      <div class="header-actions">
+        <button class="theme-toggle header-btn" aria-label="Toggle theme">☀️</button>
+        <button class="header-btn" onclick="Auth.logout()" title="Logout" aria-label="Logout">🚪</button>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div id="alertContainer"></div>
+
+      <div class="glass-card">
+        <div class="chart-header">
+          <h3>All Projects</h3>
+          <button class="btn-glass btn-sm" onclick="openProjectModal()">+ Add Project</button>
+        </div>
+        <div class="search-box">
+          <input type="text" placeholder="Search projects..." id="projectSearch">
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Project</th>
+                <th>Description</th>
+                <th>Tags</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="projectsTableBody">
+              <!-- Loaded dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Project Modal -->
+  <div class="modal-overlay" id="projectModal">
+    <div class="modal-glass">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add Project</h3>
+        <button class="modal-close" data-close>×</button>
+      </div>
+      <form id="projectForm">
+        <div class="modal-body">
+          <input type="hidden" id="projectId">
+          <div class="form-group">
+            <label>Title *</label>
+            <input type="text" id="projectTitle" required>
+          </div>
+          <div class="form-group">
+            <label>Description *</label>
+            <textarea id="projectDesc" rows="3" required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Tags (comma separated)</label>
+            <input type="text" id="projectTags" placeholder="React, Node.js, MongoDB">
+          </div>
+          <div class="form-group">
+            <label>Live URL</label>
+            <input type="url" id="projectLink" placeholder="https://...">
+          </div>
+          <div class="form-group">
+            <label>GitHub URL</label>
+            <input type="url" id="projectGithub" placeholder="https://github.com/...">
+          </div>
+          <div class="form-group" style="display: flex; align-items: center; gap: 0.75rem;">
+            <div class="toggle-switch" id="featuredToggle" onclick="this.classList.toggle('active'); document.getElementById('projectFeatured').value = this.classList.contains('active');"></div>
+            <input type="hidden" id="projectFeatured" value="false">
+            <label style="margin: 0;">Featured Project</label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-glass btn-sm" data-close>Cancel</button>
+          <button type="submit" class="btn-glass btn-sm" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; border-color: transparent;">Save Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    function openProjectModal() {
+      document.getElementById('projectForm').reset();
+      document.getElementById('projectId').value = '';
+      document.getElementById('modalTitle').textContent = 'Add Project';
+      document.getElementById('featuredToggle').classList.remove('active');
+      document.getElementById('projectFeatured').value = 'false';
+      openModal('projectModal');
+    }
+  </script>
+</body>
+</html>
+
